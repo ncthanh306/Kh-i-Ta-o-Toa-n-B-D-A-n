@@ -1,4 +1,4 @@
-import pandas as pd
+﻿import pandas as pd
 from app.core.database import get_db_connection
 
 class DataEngine:
@@ -14,7 +14,6 @@ class DataEngine:
         df = df.dropna(subset=["dt"]).sort_values("dt").drop_duplicates(subset=["dt"], keep="last")
         df[["open", "high", "low", "close", "volume"]] = df[["open", "high", "low", "close", "volume"]].astype(float)
         df = df[(df["high"] >= df["low"]) & (df["close"] > 0)]
-
         conn = get_db_connection()
         cur = conn.cursor()
         for _, row in df.iterrows():

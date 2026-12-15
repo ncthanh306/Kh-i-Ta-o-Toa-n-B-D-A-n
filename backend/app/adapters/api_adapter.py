@@ -1,4 +1,4 @@
-import httpx
+﻿import httpx
 from app.core.security import validate_safe_url
 
 class OpenDataAdapter:
@@ -32,4 +32,4 @@ class OpenDataAdapter:
             return [{"timestamp": int(ts), "open": float(q["open"][i]), "high": float(q["high"][i]), "low": float(q["low"][i]), "close": float(q["close"][i]), "volume": float(q["volume"][i] or 0)} for i, ts in enumerate(res["timestamp"]) if q["open"][i] is not None]
         if isinstance(data, list):
             return data
-        raise ValueError("Chua ho tro dinh dang JSON tu URL nay.")
+        raise ValueError("Chua ho tro dinh dang JSON nay.")
