@@ -19,10 +19,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt pyinstaller
           pyinstaller --noconfirm --onefile --name "PhanTichThiTruong_Server" --add-data "app;app" --collect-all fastapi --collect-all uvicorn --collect-all pydantic --collect-all starlette --collect-all openpyxl --hidden-import=uvicorn.logging --hidden-import=uvicorn.loops --hidden-import=uvicorn.loops.auto --hidden-import=uvicorn.protocols --hidden-import=uvicorn.protocols.http --hidden-import=uvicorn.protocols.http.auto --hidden-import=uvicorn.lifespan --hidden-import=uvicorn.lifespan.on run_server.py
-            - uses: actions/upload-artifact@v4
-               with:
-          name: PhanTichThiTruong-Windows-EXE
-          path: backend/dist/PhanTichThiTruong_Server.exe
+      - uses: actions/upload-artifact@v4
+  with:
+           name: PhanTichThiTruong-Windows-EXE
+      path: backend/dist/PhanTichThiTruong_Server.exe
 
   build-android-apk:
     runs-on: ubuntu-latest
